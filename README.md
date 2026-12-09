@@ -1,4 +1,4 @@
 # pbbasso.github.io
 
-Link corto a Paulitours: https://pbbasso.github.io redirige a la web del grupo.
-Para cambiar el destino, editar la URL en `index.html` y `paulitours/index.html`.
+Paulitours publicado en https://pbbasso.github.io (mismos archivos que el artifact de Claude: index.html, viajes.json, mapa.json).
+`/paulitours` redirige a la raíz.
