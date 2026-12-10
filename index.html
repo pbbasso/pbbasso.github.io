@@ -156,6 +156,8 @@ input,select,button{font:inherit;font-size:16px;color:var(--ink)}
 .loc svg{flex:none;width:13px;height:13px;margin-top:2px;color:#c4553a}
 .loc a,.seg a.mp{color:#23866a;font-weight:700;text-decoration:none;white-space:nowrap}
 .loc a:hover,.seg a.mp:hover{text-decoration:underline}
+.seg .tmp{display:block;font-weight:600;color:var(--ink);font-size:13px;white-space:nowrap}
+.cnota{margin:8px 0 0;font-size:14.5px;color:var(--soft);max-width:60em}
 .seg a.mp{display:inline-block;font-size:13px;margin-top:2px}
 @media(max-width:600px){.nxban{grid-template-columns:minmax(0,1fr)}}
 .pstamp.big{position:static;display:inline-block;vertical-align:middle;font-size:15px;padding:2px 10px;margin-left:8px;transform:rotate(-6deg)}
@@ -516,7 +518,7 @@ function nextHTML(p){
  <p class="intro">${esc(p.intro)}</p>
  <dl class="facts"><div><dt>Cuándo</dt><dd>${esc(p.dates)}</dd></div><div><dt>Quiénes vamos</dt><dd>${esc(p.group)}</dd></div><div><dt>Cómo nos movemos</dt><dd>${esc(p.move)}</dd></div><div><dt>Temporada</dt><dd>${esc(p.season)}</dd></div></dl>
  <section class="tband" aria-label="Paulitips"><div class="tin"><h3 class="pth">${PTL}Paulitips</h3><ol class="tgrid">${p.tips.map((x,i)=>`<li><span class="tn">${i+1}</span><p>${esc(x)}</p></li>`).join("")}</ol></div></section>
- <section class="rib"><h3>Dónde dormimos</h3><div class="ribbon">${p.bases.map(b=>`<div class="seg" style="flex-grow:${b[1]}"><b>${esc(b[0])}</b><span>${b[1]} ${b[1]===1?"noche":"noches"}</span>${b[2]?`<a class="mp" href="${MAPS(b[2])}" target="_blank" rel="noopener">Ver en el mapa</a>`:""}</div>`).join("")}</div></section>
+ <section class="rib"><h3>Dónde dormimos</h3><div class="ribbon">${p.bases.map(b=>`<div class="seg" style="flex-grow:${b[1]}"><b>${esc(b[0])}</b><span>${b[1]} ${b[1]===1?"noche":"noches"}</span>${b[3]?`<span class="tmp">${esc(b[3])}</span>`:""}${b[2]?`<a class="mp" href="${MAPS(b[2])}" target="_blank" rel="noopener">Ver en el mapa</a>`:""}</div>`).join("")}</div>${p.climaNota?`<p class="cnota">${esc(p.climaNota)}</p>`:""}</section>
  <div class="tlw">
   <div class="tlmap"><div class="rfig"><svg class="map" id="rmap" role="img" aria-label="Mapa de la ruta"></svg></div><p class="rcap" id="rcap"></p></div>
   <div class="tlcol"><h3 class="tlh">Día por día</h3><ol class="tl">${p.plan.map((bk,i)=>`<li class="td${/→/.test(bk[1])||i===0?" mv":""}${i===0?" cur":""}" data-i="${i}" data-r="${pos[i]}"><div class="tdl">${esc(bk[0])}</div><p class="z">${esc(bk[1])}</p>${bk[2]?`<p class="a">${esc(bk[2])}</p>`:""}</li>`).join("")}</ol></div>
